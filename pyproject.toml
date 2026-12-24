@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finegr"
+version = "1.0.0"
+description = "FineGR (P11): Balanced Spherical Residual Quantization and Prefix-Conditioned Personalized Decoding for Generative Recommendation"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.38.0",
+    "numpy>=1.24.0",
+    "safetensors>=0.4.0",
+    "sentencepiece>=0.1.99",
+    "accelerate>=0.26.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["finegr*"]

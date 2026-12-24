@@ -1,0 +1,6 @@
+torch>=2.1.0
+transformers>=4.38.0
+numpy>=1.24.0
+safetensors>=0.4.0
+sentencepiece>=0.1.99
+accelerate>=0.26.0
