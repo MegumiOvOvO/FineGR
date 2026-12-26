@@ -1,5 +1,27 @@
 # FineGR
 
+[Hyperparameter sensitivity](sensitivity/README.md) · [Model](finegr/model.py) · [Index construction](finegr/tokenizer.py) · [Training](finegr/train.py) · [Evaluation](finegr/evaluate.py)
+
+FineGR learns two semantic indexes for text and images. A shared T5 generator scores valid continuations using prefix-specific prototypes and user history. Inference combines the candidates from both routes and completes both path scores before ranking.
+
+## Running FineGR
+
+Use Python 3.10+ and Bash. The code release includes training and evaluation scripts. Supply the interactions, item embeddings and pretrained T5 backbone with its tokenizer separately. For example, place the following files under `data/Games/` with item IDs aligned to embedding rows.
+
+- `Games.inter.json` maps user IDs to chronological lists of item IDs.
+- `Games.emb-llama-td.npy` and `Games.emb-ViT-L-14.npy` hold the text and image matrices.
+
+```bash
+python -m pip install -r requirements.txt pytest
+python -m pytest -q
+bash scripts/run_stage1_tokenizer.sh Games ./data ./outputs/u5
+bash scripts/run_stage2_train.sh Games ./data ./outputs/u5 ./checkpoints/mql4grec_pretrain ./outputs/p11 42
+bash scripts/run_eval.sh Games ./data ./outputs/u5 ./outputs/p11/Games_seed42 valid
+bash scripts/run_eval.sh Games ./data ./outputs/u5 ./outputs/p11/Games_seed42 test
+```
+
+## Results
+
 Experimental results for **FineGR** across three Amazon domains (`81,542` test users total: `Games` 42,259, `Arts` 22,171, `Instruments` 17,112) under leave-one-out splitting (`max_his_len = 20`, unfiltered evaluation with previously seen items remaining eligible). Primary comparisons use `seed = 42`. Brackets report pointwise 95% percentile intervals from 5,000 paired bootstrap draws (`seed = 20261201`), in percentage points (`pp`).
 
 ---
